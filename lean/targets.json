@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "e330240d6642b279aa3c2b74f72f26f53acee82cbd4f8f700318415c4ee5395d",
       "source": {
-        "revision": "78f7e9f5ce22617007fff15d075b6a706f3e246b",
+        "revision": "1b5fca420e78c844497e0210337b9a68315605b5",
         "path": "README.md",
-        "sha256": "d1754ed80b217468dd0c13fc941378baa0e67341454a79d253363bf3c94f1a5f",
+        "sha256": "331567187552ad3a28b684ad8118f1aa8427ea8f551c9792130e8400a5ce6c2d",
         "authors": [
           "Leopold Fejér",
           "George Pólya"
