@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f:\\mathbb{C}\\to\\mathbb{C}$ be an entire function given by the power series",
+      "id": "complex-domain",
+      "lean_fragment": "  ∀ (n : ℕ → ℕ) (a : ℕ → ℂ) (f : ℂ → ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponents are nonnegative integers with $n_1<n_2<\\cdots$",
+      "id": "increasing-exponents",
+      "lean_fragment": "StrictMono n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $a_k\\in\\mathbb{C}\\setminus\\{0\\}$ for every $k\\ge 1$.",
+      "id": "nonzero-coefficients",
+      "lean_fragment": "(∀ k, a k ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "函数在整个复平面上全纯。",
+      "id": "entire",
+      "lean_fragment": "Differentiable ℂ f →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f(z)=\\sum_{k=1}^{\\infty} a_k z^{n_k}\\qquad(z\\in\\mathbb{C}).$$",
+      "id": "power-series",
+      "lean_fragment": "(∀ z : ℂ, HasSum (fun k => a k * z ^ n k) (f z)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n_k/k\\to+\\infty$ as $k\\to\\infty$,",
+      "id": "fabry-gap",
+      "lean_fragment": "Filter.Tendsto (fun k : ℕ => (n k : ℝ) / ((k : ℝ) + 1)) Filter.atTop Filter.atTop →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若 $n_k/k\\to+\\infty$（当 $k\\to\\infty$ 时），对每个 $w\\in\\mathbb{C}$，集合\n\n$$\\{z\\in\\mathbb{C}:f(z)=w\\}$$\n\n是否都含有无穷多个互不相同的点？",
+      "id": "infinite-fibres",
+      "lean_fragment": "∀ w : ℂ, Set.Infinite {z : ℂ | f z = w}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b5fca420e78c844497e0210337b9a68315605b5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the original gap condition as a real limit and counts distinct preimages of an arbitrary complex value. The source record links Jordan’s verified result to the full proposition.",
+      "credit": "Paul Erdős credits Leopold Fejér and George Pólya with the conjecture. Pólya proved the finite-order case. Under reciprocal summability, Fejér proved that each value occurs and Miécislas Biernacki proved that each occurs infinitely often. Jordan supplied the full Lean proof.",
+      "motivation": "Fabry gaps describe how sparsely the nonzero coefficients of an entire power series are placed. The conjecture asks whether that sparsity forces every complex value to recur infinitely many times.",
+      "statement": "Let $f:\\mathbb{C}\\to\\mathbb{C}$ be an entire function given by the power series\n\n$$f(z)=\\sum_{k=1}^{\\infty} a_k z^{n_k}\\qquad(z\\in\\mathbb{C}).$$\n\nIf $n_k/k\\to+\\infty$ as $k\\to\\infty$, does the following set contain infinitely many distinct points for every $w\\in\\mathbb{C}$?\n\n$$\\{z\\in\\mathbb{C}:f(z)=w\\}$$",
+      "title": "Fejér–Pólya conjecture on the values of entire functions with Fabry gaps"
+    },
+    "zh": {
+      "contribution": "冻结命题以实数极限表达原题的间隙条件，并用原像集合表达任意复值有无穷多个不同原像。来源记录将 Jordan 的已验证解答对应到完整命题。",
+      "credit": "Erdős 将猜想归于 Leopold Fejér 和 George Pólya。Pólya 证明了有限阶情形。在正指数倒数可求和的条件下，Fejér 证明每个值至少取到一次，Miécislas Biernacki 证明每个值取到无穷多次。Jordan 给出了完整的 Lean 证明。",
+      "motivation": "Fabry 间隙描述整函数幂级数中非零系数分布的稀疏程度。这个猜想问，这种稀疏性是否足以使每个复值都被取到无穷多次。",
+      "statement": "设 $f:\\mathbb{C}\\to\\mathbb{C}$ 为由下列幂级数给出的整函数。\n\n$$f(z)=\\sum_{k=1}^{\\infty} a_k z^{n_k}\\qquad(z\\in\\mathbb{C}).$$\n\n若 $n_k/k\\to+\\infty$（当 $k\\to\\infty$ 时），对每个 $w\\in\\mathbb{C}$，集合\n\n$$\\{z\\in\\mathbb{C}:f(z)=w\\}$$\n\n是否都含有无穷多个互不相同的点？",
+      "title": "Fejér–Pólya 关于具 Fabry 间隙的整函数取值的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-123751-7D98-FejerPolyaFabryGapEntireFunctionValueDistribution",
+  "review_scope": {
+    "boundary_cases": "首个指数可以为零，首项可以是非零常数项。逐点求和覆盖原点，取值量词也覆盖零值。",
+    "correspondence": {
+      "conclusion": "任意复值的原像组成无限集合，集合的成员是不同的复数点。",
+      "correspondence": "Lean 从零计数，原文从一计数，Lean 的第 k 项对应原文第 k+1 项。指数最终为正，故两篇原文的互为倒数的极限条件等价。",
+      "definitions": "严格递增的非负整数指数枚举全部非零复系数。Picard 例外值指无原像或仅有有限多个原像的复值。",
+      "hypotheses": "对整个复平面逐点给定幂级数和，函数处处复可微，并要求指数除以原文的正项号趋于正无穷。",
+      "reviewer": "site-review-qgmSR8fCAuaQobZxdCw8gWc1NcVMs7Vr6nq8u2djrOo",
+      "scope": "范围为 Erdős IV.8 的完整 Fejér–Pólya 猜想，涵盖有限阶和无限阶。Pólya 第 66 节 b 问的模长比另有题号。",
+      "source_statement": "Pólya 1929 年第 66 节 a 问从式（79）和（80）提出无 Picard 例外值的问题。Erdős 1961 年 IV.8 以每个复值均被取到无穷多次重述同一猜想。"
+    },
+    "dependencies": "目标导入 Mathlib，使用其严格递增、复可微、无穷求和、滤子极限和集合无限性。Jordan 的证明作为外部引文记录。",
+    "domains": "项号和指数在自然数中，系数、函数输入、输出值和原像点在复数中，间隙比值在实数中取极限。",
+    "nonvacuity": "取原文指数 nₖ=(k−1)²、系数 aₖ=1/(nₖ!)。级数由指数函数的绝对收敛级数支配，定义整函数且满足 Fabry 间隙。",
+    "preparer": "site-publication-1b5fca420e78c844497e0210337b9a68315605b5",
+    "reviewer": "site-review-qgmSR8fCAuaQobZxdCw8gWc1NcVMs7Vr6nq8u2djrOo",
+    "source_sha256": "331567187552ad3a28b684ad8118f1aa8427ea8f551c9792130e8400a5ce6c2d",
+    "target_digest": "e330240d6642b279aa3c2b74f72f26f53acee82cbd4f8f700318415c4ee5395d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leopold Fejér",
+      "George Pólya"
+    ],
+    "locator": "Pólya, 1929, section 66(a), printed pp. 639–640, equations 79–80. Erdős, 1961, section IV, item 8, printed p. 250, final sentence of the item before its references.",
+    "path": "README.md",
+    "prior_credit": "George Pólya proved the finite-order case. Miécislas Biernacki gave infinite valence under the stronger reciprocal-summability assumption. Jordan supplied a complete Lean proof for the full Fabry-gap question.",
+    "revision": "1b5fca420e78c844497e0210337b9a68315605b5",
+    "sha256": "331567187552ad3a28b684ad8118f1aa8427ea8f551c9792130e8400a5ce6c2d"
+  },
+  "source_digest": "331567187552ad3a28b684ad8118f1aa8427ea8f551c9792130e8400a5ce6c2d",
+  "sources": {
+    "README.md": {
+      "sha256": "331567187552ad3a28b684ad8118f1aa8427ea8f551c9792130e8400a5ce6c2d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The Fejér–Pólya conjecture as recorded by Erdős in 1961, IV.8.\nLean index `k` corresponds to the source index `k + 1`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ → ℕ) (a : ℕ → ℂ) (f : ℂ → ℂ),\n    StrictMono n →\n    (∀ k, a k ≠ 0) →\n    Differentiable ℂ f →\n    (∀ z : ℂ, HasSum (fun k => a k * z ^ n k) (f z)) →\n    Filter.Tendsto (fun k : ℕ => (n k : ℝ) / ((k : ℝ) + 1)) Filter.atTop Filter.atTop →\n    ∀ w : ℂ, Set.Infinite {z : ℂ | f z = w}\n",
+    "state": "preparing",
+    "target_digest": "e330240d6642b279aa3c2b74f72f26f53acee82cbd4f8f700318415c4ee5395d"
+  },
+  "target_id": "proposition"
+}
