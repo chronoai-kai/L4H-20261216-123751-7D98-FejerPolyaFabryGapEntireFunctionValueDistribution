@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "定义域包含原点，值域包含零，指数类型允许零指数的常数项。",
+      "clause": "complex-domain",
+      "conclusion": "对这些对象的任意合格选择，目标给出每个复值的无限原像结论。",
+      "definitions": "自然数序列枚举指数，复数序列给系数，函数的定义域和值域都是整个复平面。",
+      "dependencies": "函数域、值域和系数由 Mathlib 的复数类型表达，指数使用自然数。",
+      "hypotheses": "后续复可微和逐点求和的前提共同刻画题面给出的整函数。",
+      "nonvacuity": "平方指数与阶乘倒数系数产生在整个复平面定义的整函数。",
+      "quantifiers": "全称量化任意指数序列、复系数序列和从复数到复数的函数。",
+      "scope_and_credit": "对应 Pólya 式（79）与 Erdős IV.8 的整函数，双语使用同一复数域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首项指数可以等于零，随后的指数严格增加并最终为正。",
+      "clause": "increasing-exponents",
+      "conclusion": "严格递增的指数和非零系数共同给出无限支集，符合原文的超越整函数。",
+      "definitions": "自然数值域表达整数指数的非负性，StrictMono 表达其严格递增性。",
+      "dependencies": "Mathlib 的 StrictMono 使用自然数的严格序，可推出指数枚举的单射性。",
+      "hypotheses": "在非零支集的枚举上应用指数排序，保证后续幂级数使用互不相同的指数。",
+      "nonvacuity": "从零开始的平方数序列严格递增，首项以常数项进入幂级数。",
+      "quantifiers": "严格递增作用于整个自然数下标域，所以任意两个顺序下标的指数严格有序。",
+      "scope_and_credit": "对应 Pólya 式（79）的非负递增指数，两个语言版本保留相同的条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若首个指数等于零，所列首项的常数系数同样须为非零复数。",
+      "clause": "nonzero-coefficients",
+      "conclusion": "这一条件与严格递增共同保留真实支集，使密度条件作用于非零项。",
+      "definitions": "a 是按项号取值的复数系数序列，a k 不等于复数零。",
+      "dependencies": "系数使用 Mathlib 的复数及其零元，条件通过 Lean 全称量词表达。",
+      "hypotheses": "非零条件约束枚举出来的系数，未在支集中的指数系数取零。",
+      "nonvacuity": "每个阶乘均为正整数，其倒数作为复数系数时均非零。",
+      "quantifiers": "每个自然数下标均受非零条件约束，与原文对每个正项号的要求相同。",
+      "scope_and_credit": "对应 Pólya 式（79）的 Aₙ≠0，双语均对全部列出的项施加这一要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "复可微性在原点也适用，首项是常数时这项的可微性同样成立。",
+      "clause": "entire",
+      "conclusion": "复可微性明确固定原题的整函数范围，结论仍涵盖所有增长阶。",
+      "definitions": "Mathlib 的复可微性表达整函数的全纯要求，覆盖每个复数点。",
+      "dependencies": "使用 Mathlib 的 Differentiable，标量域明确指定为复数。",
+      "hypotheses": "逐点级数和也是题面前提。对任意闭圆盘取更大半径，收敛项的有界性给出几何级数控制。",
+      "nonvacuity": "平方指数和阶乘倒数构成的级数在每个闭圆盘上一致绝对收敛，因而全纯。",
+      "quantifiers": "Differentiable ℂ f 要求函数在其整个复数定义域上的每一点复可微。",
+      "scope_and_credit": "对应 Pólya 1929 年第 66 节 a 问所称的整函数，英文用 entire，中文说明全平面全纯。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "z 等于零且指数等于零时，幂的值为一，符合幂级数常数项约定。",
+      "clause": "power-series",
+      "conclusion": "Lean 结论中的 f 正是逐点等于所列级数的函数，保持了原题的同一对象。",
+      "definitions": "每项是复系数乘以 z 的自然数次幂，HasSum 指定整个级数的和。",
+      "dependencies": "使用 Mathlib 的 HasSum 与复数自然数幂，源编号从一到无穷由 Lean 的零基序列重编号。",
+      "hypotheses": "严格递增及全平面收敛保证在每个较小闭圆盘上有绝对收敛的几何上界。",
+      "nonvacuity": "平方指数的阶乘倒数级数在每点绝对收敛，可以取其和作为 f。",
+      "quantifiers": "对任意复数 z，都要求同一个幂级数在该点的和等于 f(z)。",
+      "scope_and_credit": "冻结公式对应 Pólya 式（79）和 Erdős IV.8 所显示的同一幂级数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 的 k 等于零时分母为一，首项指数为零也不影响无穷远极限。",
+      "clause": "fabry-gap",
+      "conclusion": "该极限给出完整的 Fabry 间隙前提，原像结论随后对任意复值成立。",
+      "definitions": "Lean 先把自然数指数与项号嵌入实数。分母 k+1 是原文的正项号。",
+      "dependencies": "使用 Mathlib 的 Filter.Tendsto，定义域与值域分别取自然数和实数的 atTop 滤子。",
+      "hypotheses": "指数严格递增且最终为正，因此 Pólya 的项号除以指数趋零等价于倒数趋正无穷。",
+      "nonvacuity": "平方指数 nₖ=(k−1)² 除以正项号 k 趋于正无穷，给出满足条件的实例。",
+      "quantifiers": "对任意实数界，充分大的自然数下标都使指数与原文项号的商达到该界。",
+      "scope_and_credit": "对应 Pólya 式（80）与 Erdős IV.8。后者直接写出指数与项号的商趋于无穷。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原像为空或仅含有限多个点均会否证该值对应的结论，零值同样受全称量词约束。",
+      "clause": "infinite-fibres",
+      "conclusion": "集合无限等价于每个复值都有无穷多个不同原像，亦即没有 Pólya 所定义的 Picard 例外值。",
+      "definitions": "Set.Infinite 断言集合为无限集，f z = w 刻画取到指定值的不同复数点。",
+      "dependencies": "使用 Mathlib 的 Set.Infinite 与复数等式，原像集以原定义域中的点为成员。",
+      "hypotheses": "每个值适用同一组幂级数和间隙前提，无需再选择取值或增长阶条件。",
+      "nonvacuity": "平方指数加阶乘倒数系数给出合法输入，任何指定的复值都进入原像判定。",
+      "quantifiers": "对每个复数 w 分别断言其原像集合无限，所有满足题面假设的函数均适用这一结论。",
+      "scope_and_credit": "Erdős 将这一完整猜想归于 Fejér 和 Pólya。Jordan 的末尾声明给出原命题的正向证明。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7eb6b8852a7d20be362cc8b507d37faec4e57130d2bd19286ab2a90fb288c950",
+  "repository": "lean4human/L4H-20261216-123751-7D98-FejerPolyaFabryGapEntireFunctionValueDistribution",
+  "reviewer_operation": "site-review-qgmSR8fCAuaQobZxdCw8gWc1NcVMs7Vr6nq8u2djrOo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pólya 第 66 节 a 问先给出按非负整数指数严格递增排列的非零项，再问密度为零时整函数是否没有任何 Picard 例外值。Erdős IV.8 将同一问题写成指数和项号的商趋于无穷及每个值被取到无穷多次。正项号的重编号、指数最终为正以及无穷原像集的定义使双语题面、原文和 Lean 在前提及结论上逐项等价。任何正向证明都回答原问为是，否证则蕴含存在一个满足全部前提的函数和一个仅有有限多个原像的复值。",
+  "source_digest": "331567187552ad3a28b684ad8118f1aa8427ea8f551c9792130e8400a5ce6c2d",
+  "target_id": "proposition"
+}
